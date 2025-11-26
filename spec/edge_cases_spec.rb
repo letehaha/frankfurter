@@ -38,7 +38,7 @@ describe "the app" do
   end
 
   it "will not process an unavailable base" do
-    get "/v1/latest?base=UAH"
+    get "/v1/latest?base=XYZ"
 
     _(last_response).must_be(:not_found?)
   end

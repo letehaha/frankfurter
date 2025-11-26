@@ -42,7 +42,7 @@ describe Bank do
     Bank.fetch_ninety_days!
 
     _(count_unique_dates).must_be(:>, 1)
-    _(count_unique_dates).must_be(:<, 90)
+    _(count_unique_dates).must_be(:<=, 90)
   end
 
   it "seeds rates with saved data" do

@@ -1,30 +1,32 @@
 # frozen_string_literal: true
 
-require "net/http"
 require "ox"
+require_relative "http_client"
 
 module Bank
   class Feed
     include Enumerable
 
     class << self
+      include HttpClient
+
       def current
         url = URI("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml")
-        xml = Net::HTTP.get(url)
+        xml = fetch_with_ssl(url)
 
         new(xml)
       end
 
       def ninety_days
         url = URI("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml")
-        xml = Net::HTTP.get(url)
+        xml = fetch_with_ssl(url)
 
         new(xml)
       end
 
       def historical
         url = URI("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml")
-        xml = Net::HTTP.get(url)
+        xml = fetch_with_ssl(url)
 
         new(xml)
       end
